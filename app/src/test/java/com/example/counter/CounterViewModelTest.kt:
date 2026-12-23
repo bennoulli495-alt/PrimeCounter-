@@ -1,0 +1,39 @@
+package com.example.counter
+
+import org.junit.Assert.assertEquals
+import org.junit.Test
+
+class CounterViewModelTest {
+
+    @Test
+    fun increment_increasesCount() {
+        val vm = CounterViewModel()
+        vm.increment()
+        vm.increment()
+        assertEquals(2, vm.count)
+    }
+
+    @Test
+    fun decrement_doesNotGoBelowZero() {
+        val vm = CounterViewModel()
+        vm.decrement()
+        assertEquals(0, vm.count)
+    }
+
+    @Test
+    fun reset_setsCountToZero() {
+        val vm = CounterViewModel()
+        vm.increment()
+        vm.increment()
+        vm.reset()
+        assertEquals(0, vm.count)
+    }
+
+    @Test
+    fun canDecrement_isFalseAtZero() {
+        val vm = CounterViewModel()
+        assertEquals(false, vm.canDecrement)
+        vm.increment()
+        assertEquals(true, vm.canDecrement)
+    }
+}
